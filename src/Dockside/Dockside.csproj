@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Dockside</RootNamespace>
+    <AssemblyName>Dockside</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Authors>DontGoToCollege</Authors>
+    <Product>Dockside</Product>
+    <Description>Run apps in containers without knowing what a container is</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <!-- Memory: no background collector thread. (InvariantGlobalization would save more, but it crashes WPF menus.) -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- Single-file, self-contained settings are passed by publish.ps1. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <EmbeddedResource Include="..\..\catalog.json" LogicalName="catalog.json" />
+    <!-- The built-in engine, made by engine\build-engine.ps1. Without it the app builds but can't set itself up. -->
+    <EmbeddedResource Include="..\..\engine\dockside-engine.tar.gz" LogicalName="engine.tar.gz"
+                      Condition="Exists('..\..\engine\dockside-engine.tar.gz')" />
+  </ItemGroup>
+
+</Project>

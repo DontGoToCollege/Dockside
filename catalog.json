@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "apps": [
+    {
+      "id": "jellyfin", "name": "Jellyfin", "category": "Movies and music", "port": 8096,
+      "tagline": "Your own Netflix: watch the movies and shows you have on this PC from any browser.",
+      "questions": [ { "key": "MEDIA", "label": "Folder with your movies and shows", "kind": "folder" } ],
+      "compose": { "services": { "jellyfin": {
+        "image": "jellyfin/jellyfin:latest", "restart": "unless-stopped", "ports": [ "${PORT}:8096" ],
+        "volumes": [ "config:/config", "cache:/cache", "${MEDIA}:/media:ro" ] } },
+        "volumes": { "config": {}, "cache": {} } }
+    },
+    {
+      "id": "navidrome", "name": "Navidrome", "category": "Movies and music", "port": 4533,
+      "tagline": "Your own Spotify: play your music collection in a browser or a phone app.",
+      "questions": [ { "key": "MUSIC", "label": "Folder with your music", "kind": "folder" } ],
+      "compose": { "services": { "navidrome": {
+        "image": "deluan/navidrome:latest", "restart": "unless-stopped", "ports": [ "${PORT}:4533" ],
+        "volumes": [ "data:/data", "${MUSIC}:/music:ro" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "minecraft", "name": "Minecraft server", "category": "Games", "port": 25565, "web": false,
+      "tagline": "A Minecraft Java world of your own that keeps running for you and your friends.",
+      "note": "In Minecraft: Multiplayer, Add Server, address localhost:{PORT}. The first start takes a few minutes.",
+      "notice": "Installing this means you agree to the Minecraft End User License Agreement (minecraft.net/eula).",
+      "compose": { "services": { "minecraft": {
+        "image": "itzg/minecraft-server:latest", "restart": "unless-stopped", "tty": true, "stdin_open": true,
+        "ports": [ "${PORT}:25565" ], "environment": { "EULA": "TRUE" }, "volumes": [ "data:/data" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "nextcloud", "name": "Nextcloud", "category": "Files", "port": 8081,
+      "tagline": "Your own Google Drive: files, photos, calendar and contacts that stay on your PC.",
+      "compose": { "services": { "nextcloud": {
+        "image": "nextcloud:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ],
+        "volumes": [ "data:/var/www/html" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "wordpress", "name": "WordPress", "category": "Websites", "port": 8088,
+      "tagline": "Build a website or blog with the tool that runs much of the web.",
+      "questions": [ { "key": "DB_PASSWORD", "kind": "generated" } ],
+      "compose": { "services": {
+        "wordpress": {
+          "image": "wordpress:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ], "depends_on": [ "db" ],
+          "environment": { "WORDPRESS_DB_HOST": "db", "WORDPRESS_DB_USER": "wordpress", "WORDPRESS_DB_PASSWORD": "${DB_PASSWORD}", "WORDPRESS_DB_NAME": "wordpress" },
+          "volumes": [ "site:/var/www/html" ] },
+        "db": {
+          "image": "mariadb:11", "restart": "unless-stopped",
+          "environment": { "MARIADB_DATABASE": "wordpress", "MARIADB_USER": "wordpress", "MARIADB_PASSWORD": "${DB_PASSWORD}", "MARIADB_RANDOM_ROOT_PASSWORD": "1" },
+          "volumes": [ "db:/var/lib/mysql" ] } },
+        "volumes": { "site": {}, "db": {} } }
+    },
+    {
+      "id": "ghost", "name": "Ghost", "category": "Websites", "port": 2368,
+      "tagline": "A clean, modern blog and newsletter. Add /ghost to its address to write posts.",
+      "compose": { "services": { "ghost": {
+        "image": "ghost:5-alpine", "restart": "unless-stopped", "ports": [ "${PORT}:2368" ],
+        "environment": { "url": "http://localhost:${PORT}", "NODE_ENV": "development" },
+        "volumes": [ "content:/var/lib/ghost/content" ] } },
+        "volumes": { "content": {} } }
+    },
+    {
+      "id": "vaultwarden", "name": "Vaultwarden", "category": "Security", "port": 8222,
+      "tagline": "Your own password manager, compatible with the Bitwarden apps.",
+      "compose": { "services": { "vaultwarden": {
+        "image": "vaultwarden/server:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ],
+        "volumes": [ "data:/data" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "home-assistant", "name": "Home Assistant", "category": "Smart home", "port": 8123,
+      "tagline": "Control your smart lights, plugs and sensors from one place.",
+      "compose": { "services": { "homeassistant": {
+        "image": "ghcr.io/home-assistant/home-assistant:stable", "restart": "unless-stopped", "ports": [ "${PORT}:8123" ],
+        "volumes": [ "config:/config" ] } },
+        "volumes": { "config": {} } }
+    },
+    {
+      "id": "uptime-kuma", "name": "Uptime Kuma", "category": "Tools", "port": 3001,
+      "tagline": "Watches your websites and tells you when one goes down.",
+      "compose": { "services": { "uptime-kuma": {
+        "image": "louislam/uptime-kuma:1", "restart": "unless-stopped", "ports": [ "${PORT}:3001" ],
+        "volumes": [ "data:/app/data" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "memos", "name": "Memos", "category": "Notes", "port": 5230,
+      "tagline": "Quick notes and thoughts, like a private Twitter just for you.",
+      "compose": { "services": { "memos": {
+        "image": "neosmemo/memos:stable", "restart": "unless-stopped", "ports": [ "${PORT}:5230" ],
+        "volumes": [ "data:/var/opt/memos" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "actual", "name": "Actual Budget", "category": "Money", "port": 5006,
+      "tagline": "A private budgeting app to track what you earn and spend.",
+      "compose": { "services": { "actual": {
+        "image": "actualbudget/actual-server:latest", "restart": "unless-stopped", "ports": [ "${PORT}:5006" ],
+        "volumes": [ "data:/data" ] } },
+        "volumes": { "data": {} } }
+    },
+    {
+      "id": "freshrss", "name": "FreshRSS", "category": "News", "port": 8083,
+      "tagline": "Follow the news sites and blogs you like in one place, without an algorithm.",
+      "compose": { "services": { "freshrss": {
+        "image": "freshrss/freshrss:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ],
+        "volumes": [ "data:/var/www/FreshRSS/data", "extensions:/var/www/FreshRSS/extensions" ] } },
+        "volumes": { "data": {}, "extensions": {} } }
+    },
+    {
+      "id": "excalidraw", "name": "Excalidraw", "category": "Tools", "port": 8084,
+      "tagline": "A whiteboard for hand-drawn style sketches and diagrams.",
+      "compose": { "services": { "excalidraw": {
+        "image": "excalidraw/excalidraw:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ] } } }
+    },
+    {
+      "id": "it-tools", "name": "IT Tools", "category": "Tools", "port": 8085,
+      "tagline": "A box of handy converters and generators: QR codes, passwords, colours and more.",
+      "compose": { "services": { "it-tools": {
+        "image": "corentinth/it-tools:latest", "restart": "unless-stopped", "ports": [ "${PORT}:80" ] } } }
+    }
+  ]
+}

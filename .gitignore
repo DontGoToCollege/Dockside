@@ -1,0 +1,14 @@
+# Built programs go on the GitHub Releases page, not in the code history
+*.exe
+Versions/
+dist/
+
+# The built engine (made by engine\build-engine.ps1, attached to each Release) and its downloads
+engine/dockside-engine.tar.gz
+engine/cache/
+
+# Build leftovers
+bin/
+obj/
+.vs/
+*.user

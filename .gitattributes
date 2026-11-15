@@ -1,0 +1,2 @@
+# Linux reads these, so they must keep Linux line endings.
+*.sh text eol=lf
