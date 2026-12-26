@@ -13,8 +13,7 @@
 
             <Border Background="{DynamicResource Panel}">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="Dockside" FontSize="20" FontWeight="SemiBold" Margin="22,22,22,18" />
-                    <TextBlock x:Name="VersionText" DockPanel.Dock="Bottom" Style="{StaticResource Sub}" FontSize="12" Margin="22,0,22,16" />
+                    <TextBlock DockPanel.Dock="Top" FontSize="20" FontWeight="SemiBold" Margin="22,22,22,18"><Run Text="Dockside" /> <Run x:Name="VersionText" FontSize="12" Foreground="{DynamicResource SubText}" /></TextBlock>
                     <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}"
                              ItemContainerStyle="{StaticResource NavItem}" SelectionChanged="Nav_SelectionChanged"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">

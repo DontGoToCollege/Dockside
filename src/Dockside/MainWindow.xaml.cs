@@ -34,7 +34,8 @@ public partial class MainWindow : Window
         AppsList.ItemsSource = cards;
         CatalogList.ItemsSource = shown;
         HubList.ItemsSource = hub;
-        VersionText.Text = "Version " + Version;
+        VersionText.Text = Version;
+        Title = "Dockside " + Version;
         KeepRunning.IsChecked = settings.KeepRunning;
         StartWithWindows.IsChecked = Settings.StartWithWindows;
         Nav.SelectedIndex = 0;
